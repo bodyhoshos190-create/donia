@@ -1,0 +1,124 @@
+index.html
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لعيون دنيا</title>
+<meta name="claude:search" content="موقع هدية تفاعلي بالعربي في سماء مليانة نجوم. فيه قلب يشغل أغنية، وكلام بيتكتب، وكروت بتتفتح، وقائمة أمنيات ورسالة صوتية.">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--wine:#5a1435;--deep:#1e0614;--ink:#fff1ec;--rose:#f3a6b5;--gold:#f0cba0;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 30%,var(--wine),var(--deep) 75%) fixed var(--deep);color:var(--ink);font:1.3rem/2.1 Amiri,serif;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;max-width:31rem;margin:auto;padding:2rem 1.5rem;min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.5rem}
+h1,h2{font-family:"Aref Ruqaa",serif;color:var(--gold);line-height:1.6;margin:0;text-shadow:0 0 24px #f3a6b566}
+h1{font-size:2rem}
+.name{font:700 clamp(6rem,32vw,10rem)/1.5 "Aref Ruqaa",serif;color:var(--rose);text-shadow:0 0 40px #f3a6b599}
+button{font:700 1.2rem Amiri,serif;color:var(--deep);background:linear-gradient(120deg,var(--gold),var(--rose));border:0;border-radius:99px;padding:.6rem 2.2rem;cursor:pointer;box-shadow:0 6px 28px #f3a6b555}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.heart{background:none;box-shadow:none;padding:0;width:7rem;animation:beat 1.4s infinite}
+.heart svg{width:100%;fill:var(--rose);filter:drop-shadow(0 0 22px #f3a6b5)}
+@keyframes beat{15%{transform:scale(1.12)}30%{transform:scale(1)}}
+.photo{width:min(100%,19rem);aspect-ratio:4/5;border:1px solid var(--gold);padding:10px;border-radius:12rem 12rem 12px 12px;object-fit:cover;display:grid;place-items:center;box-shadow:0 0 50px #f3a6b540}
+p{margin:0;white-space:pre-line}
+.card,.wish{width:100%;border-radius:18px;background:#ffffff0d;box-shadow:none;color:var(--ink);border:1px solid #f0cba066;padding:1.2rem}
+.card{font-family:"Aref Ruqaa",serif;color:var(--gold)}
+.open{background:#f3a6b51f;border-color:var(--rose);color:var(--ink)}
+.card.open{font-family:Amiri,serif}
+audio{width:100%}
+.row{display:flex;gap:1rem}
+.choice{background:transparent;color:var(--ink);border:1px solid var(--gold)}
+.choice[aria-pressed=true]{background:var(--rose);color:var(--deep)}
+label{width:100%;color:var(--gold)}
+textarea{width:100%;font:1.1rem Amiri,serif;color:var(--ink);background:#ffffff12;border:1px solid #f0cba066;border-radius:12px;padding:.7rem}
+.send{background:linear-gradient(120deg,var(--gold),var(--rose));color:var(--deep);font-weight:700;border-radius:99px;padding:.6rem 2rem;text-decoration:none}
+@media(prefers-reduced-motion:reduce){.heart{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<main id="app"></main>
+<audio id="song" loop></audio>
+<script>
+// حط الملفات هنا
+const F={photo1:"1.jpg",photo2:"2.jpg",song:"song.mp3",voice:"voice.mp3"};
+const app=document.getElementById('app'),song=document.getElementById('song');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function el(tag,text,cls,parent=app){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;parent.appendChild(e);return e}
+function type(node,text,done){const a=Array.from(new Intl.Segmenter('ar').segment(text),s=>s.segment);let i=0;(function step(){if(!node.isConnected)return;node.textContent=a.slice(0,++i).join('');if(i<a.length)setTimeout(step,calm?0:45);else done&&done()})()}
+function btn(text,fn,parent=app){const b=el('button',text,'',parent);b.onclick=fn;return b}
+function screen(fn){app.innerHTML='';scrollTo(0,0);fn()}
+function photo(src){if(src){const i=el('img','','photo');i.src=src;i.alt='صورتنا'}else el('div','هنا هتتحط الصورة','photo')}
+
+function intro(){
+ el('div','دنيا','name');el('h1','Hello ya doniatyy😂♥️');
+ const p=el('p','دوسي على القلب شغلي الأغنية');
+ const h=btn('',()=>{
+  if(F.song){song.src=F.song;song.play().catch(()=>{})}
+  h.disabled=true;p.textContent=F.song?'🎶':'(الأغنية لسه هتتضاف)';
+  btn('افتحي المفاجأة 🎁',()=>screen(start));
+ });h.className='heart';h.innerHTML='<svg viewBox="0 0 24 22"><path d="M12 21S1 14 1 7a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 7-11 14-11 14z"/></svg>';h.setAttribute('aria-label','شغلي الأغنية');
+}
+function start(){el('h1','لعيون دنيا');el('p','كل حاجة هنا معمولة عشانك');
+ el('h2','من يوم ما اتعرفنا');const t=el('p');(function tick(){if(!t.isConnected)return;const s=Math.max(0,Math.floor((Date.now()-new Date(2026,3,9))/1000));t.textContent=Math.floor(s/86400)+' يوم و '+Math.floor(s/3600)%24+' ساعة و '+Math.floor(s/60)%60+' دقيقة و '+s%60+' ثانية ♥️';setTimeout(tick,1000)})();btn('دوسي هنا عشان نبدأ',()=>screen(first))}
+function first(){
+ photo(F.photo1);
+ type(el('p'),"كنت بفكر أبدأ السنة الجديدة بحاجة مختلفة، فقررت أعملك مكان صغير هنا... مكان يفكرك إن وجودك في حياة حد ممكن يكون حاجة جميلة جدًا وانتي مش عارفة",()=>btn('كملي ♥️',()=>screen(why)));
+}
+const reasons=[
+"اهم شخص دخل حياتي، شخص مبقتش عاوز غيره ولا عندي اهم منه، ووجودك بيغير مود اليوم.\nلأن كلامك ساعات بيكون أحلى جزء في اليوم.",
+"ضحكتك جميلة جدا كفيلة تخليني مبسوط من جوايا، وقلبي بيتنطط بس لما اشوفها",
+"عندك سحر في عيونك بجد، بتسحريني بعينك دي، بالذات بقا وانتي بتضحكي. مش بتضحكي ببوقك بس، عيونك كمان بتضحك وبيبقى شكلها تحفة😂♥️",
+"موجودة جنبي ومعايا فى اى وقت، وان الوقت ال بقضيه معاكي بنفصل عن الدنيا كلها♥️"];
+function why(){
+ el('h2','تعرفي إنتِ مميزة عندي ليه؟');
+ let i=0,opened=0;
+ (function add(){
+  const c=btn('مميزة لانك؟',()=>{
+   c.disabled=true;c.classList.add('open');c.textContent='';
+   el('strong','مميزة لانك؟','',c);
+   type(el('p','','',c),reasons[n],()=>{if(++opened===reasons.length)btn('أول ذكرى لينا 📸',()=>screen(memory))});
+  });c.className='card';const n=i;
+  if(++i<reasons.length)setTimeout(add,600);
+ })();
+}
+function memory(){
+ el('h2','أول ذكرى');photo(F.photo2);
+ type(el('p'),"ان دي اول والذكرى الوحيدة ال عملناها. يمكن تبان نزولة بسيطة ووقتها صغير، بس بجد بالنسبالي كانت قصة تانية خالص. فضلت ادور عليكي وانتي تايهة، وببص فى وشوش كل الناس عشان بس اشوفك. كنت مستني اشوفك اوي، وبجد اول ما رميت عيني عليكي من بعيد حسيت الدنيا وقفت واني مبسوط اوي. احساس لما تشوفي حاجة كنتي مستنياها من زمان وتطلع احلى ما كنت اتوقع بكتير😂",()=>btn('حاجات لازم نعملها ✨',()=>screen(wishes)));
+}
+function wishes(){
+ el('h2','حاجات لازم نعملها السنة دي');
+ const list=["نخش جرافيتي كود ونلعب سوا😂","نخش السينما مع بعض🌚♥️","نروح الاهرامات😂♥️","نتصور صورة نحتفظ بيها على طول 📷","نركب مركب سوا ⛵","نركب خيل 🐎"];
+ let left=list.length;
+ list.forEach(t=>{const b=btn('دوسي هنا ♥️',()=>{b.textContent=t;b.disabled=true;b.classList.add('open');if(!--left)btn('آخر حاجة 🎁',()=>screen(last))});b.className='wish'});
+}
+function last(){
+ el('h1','رسالة ليكي بصوتي 🎙️');
+ if(F.voice){const a=el('audio');a.controls=true;a.src=F.voice;a.onplay=()=>song.volume=.15;a.onpause=a.onended=()=>song.volume=1}
+ else el('p','(الفويس لسه هيتضاف)');
+ type(el('p'),"كل سنة وانتي أحلى حاجة في أيامي يا دنيا ♥️");
+ btn('3 أسئلة أخيرة 💌',()=>screen(ask));
+ btn('من الأول 🔁',()=>{song.pause();screen(intro)});
+}
+function ask(){
+ el('h2','هتكملي معايا السنة دي؟');let yes='';
+ const row=el('div','','row');
+ const opts=['أيوه ♥️','لا'].map(v=>{const b=btn(v,()=>{yes=v;opts.forEach(o=>o.setAttribute('aria-pressed',o===b))},row);b.className='choice';b.setAttribute('aria-pressed','false');return b});
+ const field=q=>{const l=el('label',q);const a=el('textarea','','',l);a.rows=3;return a};
+ const w=field('اكتبي نفسك نعمل اي سوا السنة دي'),m=field('اكتبي انا بالنسبالك اي');
+ const msg=el('p');const send=el('a','نعم ♥️','send');send.target='_blank';send.rel='noopener';send.href='https://wa.me/201111884419';
+ send.onclick=e=>{if(!yes||!w.value.trim()||!m.value.trim()){e.preventDefault();msg.textContent='جاوبي على التلات أسئلة الأول ♥️';return}
+  send.href='https://wa.me/201111884419?text='+encodeURIComponent('هتكملي معايا السنة دي؟ '+yes+'\n\nنفسي نعمل: '+w.value.trim()+'\n\nانت بالنسبالي: '+m.value.trim());msg.textContent='دوسي إرسال في الواتساب عشان توصلني ♥️'};
+ send.hidden=true;
+ const done=btn('خلصت ♥️',()=>{if(!yes||!w.value.trim()||!m.value.trim()){msg.textContent='جاوبي على التلات أسئلة الأول ♥️';return}msg.textContent='جاهزة تبعتي إجاباتك؟';send.hidden=false;done.hidden=true});
+ app.append(done,msg,send);
+}
+const c=document.getElementById('sky'),x=c.getContext('2d');
+const petals=Array.from({length:34},()=>({x:Math.random(),y:Math.random(),r:Math.random()*6+4,s:Math.random()*.0007+.0003,a:Math.random()*7}));
+function draw(t){if(c.width!==innerWidth||c.height!==innerHeight){c.width=innerWidth;c.height=innerHeight}x.clearRect(0,0,c.width,c.height);for(const p of petals){if(!calm)p.y=(p.y+p.s)%1.05;const w=Math.sin(t/900+p.a);x.save();x.translate(p.x*c.width+w*18,p.y*c.height-10);x.rotate(p.a+w);x.fillStyle=p.r>7?'#d9486e':'#f3a6b5';x.globalAlpha=.45;x.beginPath();x.ellipse(0,0,p.r,p.r*.55,0,0,7);x.fill();x.restore()}if(!calm)requestAnimationFrame(draw)}
+draw(0);intro();
+</script>
+</body>
+</html>
